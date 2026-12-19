@@ -1,0 +1,24 @@
+{
+  "name": "etaar-d-desktop",
+  "version": "1.0.0",
+  "description": "Etaar-D delivery management - Windows desktop app",
+  "main": "main.js",
+  "author": "Etaar-D",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --ia32"
+  },
+  "devDependencies": {
+    "electron": "22.3.27",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "com.etaard.desktop",
+    "productName": "Etaar-D",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "app-config.json", "package.json"],
+    "win": { "target": [{ "target": "portable", "arch": ["x64", "ia32"] }] },
+    "portable": { "artifactName": "Etaar-D-${arch}.exe" }
+  }
+}
