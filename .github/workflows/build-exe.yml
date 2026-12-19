@@ -1,0 +1,34 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Use icon.png if provided
+        shell: bash
+        run: |
+          mkdir -p build
+          if [ -f icon.png ]; then cp icon.png build/icon.png; echo "icon copied"; else echo "no icon.png (default icon will be used)"; fi
+      - name: Install dependencies
+        run: npm install
+      - name: Build portable EXE (64-bit and 32-bit)
+        run: npx electron-builder --win portable --x64 --ia32
+      - name: List output
+        shell: bash
+        run: ls -la dist
+      - name: Upload EXE files
+        uses: actions/upload-artifact@v4
+        with:
+          name: Etaar-D-Windows-EXE
+          path: dist/*.exe
